@@ -43,7 +43,7 @@ public class MathController {
 		if (!isNumeric(numberOne) || !isNumeric(numberTwo)) {
 			throw new UnsupportedMathOperationException("Please set a numeric value!");
 		}
-		return covertToDouble(numberOne) * covertToDouble(numberTwo);
+		return covertToDouble(numberOne) / covertToDouble(numberTwo);
 	}
 
 	@RequestMapping(value = "/media/{numberOne}/{numberTwo}", method =  RequestMethod.GET)

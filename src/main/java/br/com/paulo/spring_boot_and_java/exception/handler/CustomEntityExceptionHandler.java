@@ -10,7 +10,7 @@ import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.context.request.WebRequest;
 import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExceptionHandler;
 
-import java.time.LocalDate;
+import java.time.LocalDateTime;
 
 @ControllerAdvice
 @RestController
@@ -19,7 +19,7 @@ public class CustomEntityExceptionHandler extends ResponseEntityExceptionHandler
     @ExceptionHandler(Exception.class)
     public final ResponseEntity<ExceptionResponse> handleAllException(Exception ex, WebRequest request) {
         ExceptionResponse response = new ExceptionResponse(
-                LocalDate.now()
+                LocalDateTime.now()
                 ,  ex.getMessage()
                 , request.getDescription(false)
         );
@@ -29,7 +29,7 @@ public class CustomEntityExceptionHandler extends ResponseEntityExceptionHandler
     @ExceptionHandler(UnsupportedMathOperationException.class)
     public final ResponseEntity<ExceptionResponse> handleBadRequestException(Exception ex, WebRequest request) {
         ExceptionResponse response = new ExceptionResponse(
-                LocalDate.now()
+                LocalDateTime.now()
                 ,  ex.getMessage()
                 , request.getDescription(false)
         );
