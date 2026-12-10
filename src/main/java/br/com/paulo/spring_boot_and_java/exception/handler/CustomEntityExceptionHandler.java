@@ -1,6 +1,7 @@
 package br.com.paulo.spring_boot_and_java.exception.handler;
 
 import br.com.paulo.spring_boot_and_java.exception.ExceptionResponse;
+import br.com.paulo.spring_boot_and_java.exception.ResourceNotFoundException;
 import br.com.paulo.spring_boot_and_java.exception.UnsupportedMathOperationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -34,5 +35,15 @@ public class CustomEntityExceptionHandler extends ResponseEntityExceptionHandler
                 , request.getDescription(false)
         );
         return new ResponseEntity<>(response, HttpStatus.BAD_REQUEST);
+    }
+
+    @ExceptionHandler(ResourceNotFoundException.class)
+    public final ResponseEntity<ExceptionResponse> handleNotFoundException(Exception ex, WebRequest request) {
+        ExceptionResponse response = new ExceptionResponse(
+                LocalDateTime.now()
+                ,  ex.getMessage()
+                , request.getDescription(false)
+        );
+        return new ResponseEntity<>(response, HttpStatus.NOT_FOUND);
     }
 }

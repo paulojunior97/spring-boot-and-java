@@ -1,1 +1,14 @@
-spring.application.name=spring-boot-and-java
+spring:
+  application:
+    name: spring-boot-and-java
+  datasource:
+    url: jdbc:mysql://localhost:3306/db_spring_boot_rest?useTimezone=true&serverTimezone=UTC
+    username: paulo
+    password: 123456
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+    show-sql: false
