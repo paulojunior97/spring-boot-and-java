@@ -12,3 +12,6 @@ spring:
     properties:
       hibernate:
     show-sql: false
+logging:
+  level:
+    br.com.paulo.spring_boot_and_java: DEBUG
