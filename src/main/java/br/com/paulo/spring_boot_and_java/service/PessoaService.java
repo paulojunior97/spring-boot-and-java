@@ -1,15 +1,17 @@
 package br.com.paulo.spring_boot_and_java.service;
 
+import br.com.paulo.spring_boot_and_java.data.dto.PessoaDTO;
 import br.com.paulo.spring_boot_and_java.exception.ResourceNotFoundException;
-import br.com.paulo.spring_boot_and_java.exception.UnsupportedMathOperationException;
 import br.com.paulo.spring_boot_and_java.model.Pessoa;
 import br.com.paulo.spring_boot_and_java.repository.PessoaRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicLong;
+
+import static br.com.paulo.spring_boot_and_java.mapper.ObjectMapper.parseListObjects;
+import static br.com.paulo.spring_boot_and_java.mapper.ObjectMapper.parseObject;
 
 @Service
 public class PessoaService {
@@ -19,27 +21,27 @@ public class PessoaService {
     @Autowired
     private PessoaRepository repository;
 
-    public Pessoa consultarPorId(Long id) {
-        return repository.findById(id)
+    public PessoaDTO consultarPorId(Long id) {
+        return parseObject(repository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException(
                         "Não foi possivel localizar pessoa por ID"
-                ));
+                )), PessoaDTO.class);
     }
 
-    public List<Pessoa> consultarTodos() {
-        return repository.findAll();
+    public List<PessoaDTO> consultarTodos() {
+        return parseListObjects(repository.findAll(), PessoaDTO.class);
     }
 
-    public Pessoa cadastrar(Pessoa pessoa){
-        return repository.save(pessoa);
+    public PessoaDTO cadastrar(PessoaDTO pessoa){
+        return parseObject(repository.save(parseObject(pessoa, Pessoa.class)), PessoaDTO.class);
     }
 
-    public Pessoa atualizar(Pessoa pessoa){
+    public PessoaDTO atualizar(PessoaDTO pessoa){
         consultarPorId(pessoa.getId());
-        return repository.save(pessoa);
+        return parseObject(repository.save(parseObject(pessoa, Pessoa.class)), PessoaDTO.class);
     }
 
     public void deletar(Long id){
-        repository.delete(consultarPorId(id));
+        repository.delete(parseObject(consultarPorId(id), Pessoa.class));
     }
 }

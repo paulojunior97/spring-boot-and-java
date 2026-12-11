@@ -1,5 +1,6 @@
 package br.com.paulo.spring_boot_and_java.controllers;
 
+import br.com.paulo.spring_boot_and_java.data.dto.PessoaDTO;
 import br.com.paulo.spring_boot_and_java.model.Pessoa;
 import br.com.paulo.spring_boot_and_java.service.PessoaService;
 import org.slf4j.Logger;
@@ -19,7 +20,7 @@ public class PessoaController {
     private PessoaService pessoaService;
 
     @RequestMapping(method = RequestMethod.GET, produces = MediaType.APPLICATION_JSON_VALUE)
-    public List<Pessoa> consultarTodos() {
+    public List<PessoaDTO> consultarTodos() {
         logger.info("Consultando todas as pessoas usando log INFO");
         logger.debug("Consultando todas as pessoas usando log DEBUG");
         logger.warn("Consultando todas as pessoas usando log WARN");
@@ -28,17 +29,17 @@ public class PessoaController {
     }
 
     @RequestMapping(value = "/{id}", method = RequestMethod.GET, produces = MediaType.APPLICATION_JSON_VALUE)
-    public Pessoa consultarPorId(@PathVariable("id") Long id) {
+    public PessoaDTO consultarPorId(@PathVariable("id") Long id) {
         return pessoaService.consultarPorId(id);
     }
 
     @RequestMapping(method = RequestMethod.POST, produces = MediaType.APPLICATION_JSON_VALUE)
-    public Pessoa cadastrar(@RequestBody Pessoa pessoa) {
+    public PessoaDTO cadastrar(@RequestBody PessoaDTO pessoa) {
         return pessoaService.cadastrar(pessoa);
     }
 
     @RequestMapping(value = "/{id}", method = RequestMethod.PUT, produces = MediaType.APPLICATION_JSON_VALUE)
-    public Pessoa atualizar(@RequestBody Pessoa pessoa,  @PathVariable("id") Long id) {
+    public PessoaDTO atualizar(@RequestBody PessoaDTO pessoa,  @PathVariable("id") Long id) {
         pessoa.setId(id);
         return pessoaService.atualizar(pessoa);
     }
