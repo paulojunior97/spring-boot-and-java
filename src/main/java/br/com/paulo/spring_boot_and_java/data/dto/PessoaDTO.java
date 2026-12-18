@@ -1,7 +1,10 @@
 package br.com.paulo.spring_boot_and_java.data.dto;
 
+import com.fasterxml.jackson.annotation.JsonFilter;
+
 import java.io.Serializable;
 
+@JsonFilter("PersonFilter")
 public class PessoaDTO implements Serializable {
 
     private static final long serialVersionUID = 1L;
